@@ -104,9 +104,9 @@ Commands trigger these automatically — you don't call them directly.
 | `document-summarizer` | Document summarization |
 | `pr-description-generator` | PR description generation |
 
-### Skills (21)
+### Skills (22)
 
-Ported from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). Skills auto-fire when your phrasing matches their `description` field — no slash command needed.
+Agcoco includes its own `harness-review` prompt and skills ported from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). Skills activate when your request matches their `description`.
 
 | Category | Skill | Triggers when you say… |
 |----------|-------|------------------------|
@@ -121,6 +121,7 @@ Ported from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). Ski
 | | `prototype` | "let me prototype this", "try a few UI variations" |
 | | `zoom-out` | "zoom out", "give me the bigger picture" |
 | **productivity** | `grill-me` | "grill me on this plan", "interview me" |
+| | `harness-review` | "Run a harness review on this draft using the material above." |
 | | `caveman` | (terse output mode) |
 | | `write-a-skill` | "create a new skill" |
 | **misc** | `git-guardrails-claude-code` | "block dangerous git commands", "add git safety hooks" |

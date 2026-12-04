@@ -120,6 +120,7 @@ Type legend: **(cmd)** slash command · **(skill)** auto-firing skill · **(agen
 - `writing-beats` (skill, A) — "narrative beats", "as a journey/story"
 
 ### Productivity & misc
+- `harness-review` (skill, A) — "하네스 리뷰", "Harness²로 검토", "harness review". Review the current draft against the supplied material in one chat.
 - `caveman` (skill, A) — "be brief", "caveman mode", "토큰 아껴"
 - `write-a-skill` (skill, A) — "create a new skill", "새 스킬 만들어줘"
 - `scaffold-exercises` (skill, A) — "scaffold exercises"

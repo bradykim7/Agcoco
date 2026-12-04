@@ -182,7 +182,7 @@ Claude (Opus):
 
 ---
 
-## 자동 스킬 (NEW — mattpocock/skills 포팅)
+## 자동 스킬
 
 스킬은 사용자 발화와 `description`을 기준으로 호출합니다. `setup-matt-pocock-skills`와 `zoom-out`은 AGENTS.md의 예외 규칙에 따라 제안 후 확인을 받고 실행합니다.
 
@@ -196,7 +196,7 @@ Claude (Opus):
 전체 워크플로우 정의       전문 단일 작업              자동 발화 트리거
 ```
 
-### 스킬 목록 (21개)
+### 스킬 목록 (22개)
 
 | 카테고리 | 스킬 | 자동 호출 트리거 |
 |----------|------|------------------|
@@ -211,6 +211,7 @@ Claude (Opus):
 | | `prototype` | "프로토타입 만들어보자", "UI 시안 몇 개" |
 | | `zoom-out` | "큰 그림 보여줘", "맥락 좀 줘" |
 | **productivity** | `grill-me` | "이 계획 까봐줘", "interview me" |
+| | `harness-review` | "방금 쓴 분석을 하네스 리뷰해 줘" |
 | | `caveman` | 간결 출력 모드 |
 | | `write-a-skill` | "새 스킬 만들어줘" |
 | **misc** | `git-guardrails-claude-code` | "위험한 git 명령 차단", "git 안전 훅 추가" |

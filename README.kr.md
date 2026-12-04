@@ -104,9 +104,9 @@ cd ~/agcoco
 | `document-summarizer` | 문서 요약 |
 | `pr-description-generator` | PR 설명 생성 |
 
-### Skills (21개)
+### Skills (22개)
 
-[mattpocock/skills](https://github.com/mattpocock/skills) (MIT) 에서 포팅. 사용자 문구가 스킬의 `description` 필드와 매치되면 자동 발화 — 슬래시 커맨드 불필요.
+Agcoco에서 작성한 `harness-review`와 [mattpocock/skills](https://github.com/mattpocock/skills) (MIT)에서 가져온 스킬을 제공한다. 요청이 스킬의 `description`과 일치하면 실행한다.
 
 | 카테고리 | 스킬 | 발화 문구 |
 |----------|------|-----------|
@@ -121,6 +121,7 @@ cd ~/agcoco
 | | `prototype` | "let me prototype this", "try a few UI variations" |
 | | `zoom-out` | "zoom out", "give me the bigger picture" |
 | **productivity** | `grill-me` | "grill me on this plan", "interview me" |
+| | `harness-review` | "앞에서 읽은 자료로 방금 쓴 초안을 하네스 리뷰해 줘" |
 | | `caveman` | (간결 출력 모드) |
 | | `write-a-skill` | "create a new skill" |
 | **misc** | `git-guardrails-claude-code` | "block dangerous git commands", "add git safety hooks" |
