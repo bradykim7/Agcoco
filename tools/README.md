@@ -51,4 +51,5 @@ Skipped by the install loop. Useful for templates and disabled tools.
 | `codex.sh` | Verified | Shares `AGENTS.md` + `skills/` with Claude; also links `skills/` to the official personal skill path `~/.agents/skills` (target `../.agents/skills`, relative to `TOOL_DIR`) |
 | `codegraph.sh` | Verified | Not a peer CLI — bootstraps the CodeGraph MCP server via `TOOL_SETUP`; creates no symlinks |
 | `ponytail.sh` | Verified | Not a peer CLI — installs the Ponytail plugin into Claude Code and (if `codex` is present) Codex via `TOOL_SETUP`; creates no symlinks |
+| `skill-creator.sh` | Claude Code | Installs Anthropic’s skill authoring plugin. Codex supplies its own system skill. |
 | `_template.sh` | Inert | Template + speculative examples |

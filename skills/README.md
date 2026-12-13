@@ -9,14 +9,14 @@ Each subfolder is a category. Each skill is a folder containing `SKILL.md` (fron
 | Category | Skills |
 |---|---|
 | `engineering/` | diagnose, grill-with-docs, improve-codebase-architecture, prototype, setup-matt-pocock-skills, tdd, to-issues, to-prd, triage, zoom-out |
-| `productivity/` | caveman, grill-me, harness-review, write-a-skill |
+| `productivity/` | caveman, grill-me, harness-review |
 | `misc/` | git-guardrails-claude-code, migrate-to-shoehorn, scaffold-exercises, setup-pre-commit |
 | `personal/` | edit-article |
 | `in-progress/` | writing-beats, writing-fragments, writing-shape |
 
 ## Install
 
-`./install.sh install` first regenerates gitignored flat per-skill symlinks (`skills/<name>` → `<category>/<name>`, since Claude Code and Codex scan only one level deep), then links this directory to `~/.claude/skills` and, if Codex is installed, to `~/.codex/skills` and `~/.agents/skills`.
+`./install.sh install` first regenerates gitignored flat per-skill symlinks (`skills/<name>` → `<category>/<name>`, so Claude Code can discover each skill at the top level), then links this directory to `~/.claude/skills` and, if Codex is installed, to `~/.codex/skills` and `~/.agents/skills`.
 
 ## Source of the ported skills
 

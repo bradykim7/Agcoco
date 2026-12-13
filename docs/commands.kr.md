@@ -16,11 +16,11 @@ Claude Code 슬래시 커맨드. [`commands/`](../commands/) 의 각 `.md` 파�
 | [`/implement-plan`](../commands/implement-plan.md) | 계획서 단계별 구현 — Phase별 자동 검증 게이트 |
 | [`/validate-plan`](../commands/validate-plan.md) | 계획서 구현 결과 검증 — 성공 기준 확인 |
 
-### 리서치 · 디버그 · 이해
+### 리서치 · 디버깅
 | 커맨드 | 용도 |
 |--------|------|
 | [`/research`](../commands/research.md) | 병렬 에이전트로 코드베이스 조사 → 리서치 문서 생성 |
-| [`/debug`](../commands/debug.md) | 원인 모를 때 로그/git/파일 병렬 조사 |
+| [`/debug-project`](../commands/debug-project.md) | 앱 로그·Git 변경·프로세스 상태로 프로젝트 오류 조사 |
 | [`/ask-codex`](../commands/ask-codex.md) | 블라인드 교차 검증 — Claude와 Codex가 서로 답을 모르는 상태로 각자 답한 뒤 교차 반론, 이 세션의 Claude는 심판 역할 |
 
 ### 테스트
@@ -41,20 +41,13 @@ Claude Code 슬래시 커맨드. [`commands/`](../commands/) 의 각 `.md` 파�
 |--------|------|
 | [`/export-context`](../commands/export-context.md) | 다른 머신·에이전트가 이어받을 수 있게 세션 컨텍스트를 마크다운으로 내보냄 |
 
-### Claude 사용량
-| 커맨드 | 용도 |
-|--------|------|
-| [`/claude-usage-collect`](../commands/claude-usage-collect.md) | 본인 ccusage 데이터 추출 → 공유 패키지 생성 |
-| [`/claude-usage-analyze`](../commands/claude-usage-analyze.md) | 개인 ROI / 모델 라우팅 / 세션 위생 리포트 |
-| [`/claude-usage-report`](../commands/claude-usage-report.md) | 팀원 JSON 수합 → 8개 섹션 통합 리포트 (Confluence 발행 선택) |
-
 ### Jira
 | 커맨드 | 용도 |
 |--------|------|
 | [`/jira-daily`](../commands/jira-daily.md) | 오늘 할당된 Jira 이슈 분석 — macOS 알림 + 계획서 생성 |
 
 
-`/workfinish`는 메시지 추천과 PR 설명 초안을 생성하며, 커밋·푸시는 항상 사용자가 직접 실행합니다. `/pr-description`, `/affected-endpoints`, `/workfinish`는 `main`·`master`를 지원하고 유효한 `origin/HEAD`를 우선합니다. `claude-usage` 플러그인은 collect/analyze만 제공하며 팀 보고서는 개인 설치용 커맨드입니다.
+`/workfinish`는 메시지 추천과 PR 설명 초안을 생성하며, 커밋·푸시는 항상 사용자가 직접 실행합니다. `/pr-description`, `/affected-endpoints`, `/workfinish`는 `main`·`master`를 지원하고 유효한 `origin/HEAD`를 우선합니다.
 
 ## 규칙
 

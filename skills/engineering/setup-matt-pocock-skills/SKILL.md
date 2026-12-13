@@ -80,11 +80,12 @@ Let them edit before writing.
 
 **Pick the file to edit:**
 
-- If `CLAUDE.md` exists, edit it.
-- Else if `AGENTS.md` exists, edit it.
+- If both paths resolve to the same file, update that file once.
+- If both are separate, put the block in `AGENTS.md`. If `CLAUDE.md` already imports that file, it receives the same block. Otherwise show the matching block for `CLAUDE.md` in the draft and update both after confirmation.
+- If only one file exists, update that file. For a project using both CLIs, also propose a relative symlink at the missing path so both read the same instructions.
 - If neither exists, ask the user which one to create — don't pick for them.
 
-Never create `AGENTS.md` when `CLAUDE.md` already exists (or vice versa) — always edit the one that's already there.
+Preserve existing files and follow the user's choice for any new path.
 
 If an `## Agent skills` block already exists in the chosen file, update its contents in-place rather than appending a duplicate. Don't overwrite user edits to the surrounding sections.
 

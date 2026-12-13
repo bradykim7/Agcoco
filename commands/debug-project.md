@@ -1,10 +1,10 @@
 ---
-description: 구조적 디버깅 — 로그, git 상태, 파일 상태를 병렬 조사하여 원인 분석
+description: 프로젝트 오류 조사 — 앱 로그, Git 변경, 파일과 프로세스 상태를 병렬로 확인해 원인을 분석
 allowed-tools: Read, Glob, Grep, Bash(git log:*), Bash(git diff:*), Bash(git status:*), Bash(git branch:*), Bash(cat:*), Bash(ls:*), Bash(tail:*), Bash(ps:*), Bash(find:*), Bash(docker:*), Agent
 argument-hint: [문제 설명 또는 계획서/티켓 파일 경로]
 ---
 
-# Debug (구조적 디버깅)
+# Debug Project (프로젝트 오류 조사)
 
 문제를 체계적으로 조사합니다. 로그, git 상태, 파일 상태를 병렬로 확인하고 근본 원인을 분석합니다.
 humanlayer의 debug 워크플로우에서 영감을 받았으며, 어떤 프로젝트에서든 사용 가능합니다.
@@ -161,7 +161,7 @@ cat src/main/resources/application.yml
 ```bash
 tail -100 storage/logs/laravel.log
 grep -r "Exception\|Fatal" storage/logs/
-cat .env | grep -v PASSWORD
+grep -oE '^[A-Za-z0-9_]+' .env   # 키 이름만 확인 — 값(시크릿)은 출력하지 않는다
 ```
 
 ### Node.js 프로젝트

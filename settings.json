@@ -3,7 +3,7 @@
     "CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING": "1",
     "CLAUDE_CODE_DISABLE_1M_CONTEXT": "1"
   },
-  "model": "opus",
+  "model": "fable",
   "hooks": {
     "PreToolUse": [
       {
@@ -31,7 +31,9 @@
   "enabledPlugins": {
     "vercel@claude-plugins-official": false,
     "claude-md-management@claude-plugins-official": true,
-    "ponytail@ponytail": true
+    "discord@claude-plugins-official": true,
+    "ponytail@ponytail": true,
+    "skill-creator@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "learning-opportunities": {
@@ -54,6 +56,9 @@
     },
     "claude-fable-5-1": {
       "effortLevel": "high"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "medium"
     },
     "claude-opus-5-5": {
       "effortLevel": "xhigh"

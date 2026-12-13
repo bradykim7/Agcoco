@@ -1,5 +1,5 @@
 {
   "name": "workflow",
-  "description": "핵심 작업 커맨드(workfinish, debug, research, ask-codex, export-context)와 초안 검토 스킬 harness-review.",
-  "version": "1.2.0"
+  "description": "핵심 작업 커맨드(workfinish, debug-project, research, ask-codex, export-context)와 초안 검토 스킬 harness-review.",
+  "version": "2.0.0"
 }

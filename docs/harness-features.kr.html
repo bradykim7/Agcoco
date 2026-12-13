@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agcoco 하네스 기능 안내</title>
+<style>
+:root {
+  --ink:#1d1d1f; --canvas:#fff; --parchment:#f5f5f7; --blue:#0066cc; --focus:#0071e3;
+  --line:#d2d2d7; --xs:8px; --sm:12px; --md:17px; --lg:24px; --xl:32px; --xxl:48px;
+  font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif; color:var(--ink);
+}
+* {box-sizing:border-box} body {margin:0;background:var(--canvas);word-break:keep-all;overflow-wrap:anywhere}
+header,nav {background:var(--parchment)} .wrap,main {width:min(980px,100%);margin:auto;padding-inline:var(--lg)}
+header .wrap {padding-block:var(--xxl) var(--md)} h1,h2,h3,p {margin:0} h1 {font-size:clamp(34px,6vw,56px);line-height:1.07;letter-spacing:-.028em}
+header p,section>p {margin-top:var(--sm)} nav .wrap {display:flex;flex-wrap:wrap;gap:var(--xs) var(--lg);padding-block:var(--md)}
+a {color:var(--blue);text-underline-offset:.2em} a:focus-visible {outline:2px solid var(--focus);outline-offset:2px}
+main {padding-bottom:var(--xxl)} section {padding-top:var(--xxl)} h2 {font-size:34px;line-height:1.2}
+h3 {font-size:21px;margin:var(--xl) 0 var(--xs)} dl {margin:var(--md) 0}
+dl>div {display:grid;grid-template-columns:minmax(230px,36%) 1fr;gap:var(--md);padding:var(--sm) 0;border-top:1px solid var(--line)}
+dd {margin:0} code {font: .9em ui-monospace,SFMono-Regular,monospace} small {display:block;font-size:14px;margin-top:4px}
+@media(max-width:640px){dl>div {grid-template-columns:1fr;gap:4px}.wrap,main {padding-inline:var(--md)}}
+@media print {nav {display:none} h2,h3 {break-after:avoid} dl>div {break-inside:avoid}}
+</style></head><body>
+<header><div class="wrap"><h1>Agcoco 하네스 기능 안내</h1>
+<p>커맨드 14개 · 스킬 21개 · Claude 에이전트 12개 · 자동 훅 2개</p></div></header>
+<nav aria-label="목차"><div class="wrap"><a href="#support">CLI별 지원</a><a href="#commands">커맨드</a><a href="#skills">스킬</a><a href="#agents">에이전트</a><a href="#hooks">자동 훅</a><a href="#install">설치 방식</a></div></nav>
+<main><section id="support"><h2>Claude Code와 Codex에서 무엇을 쓸 수 있나?</h2>
+<p>개인 설치에서 Claude Code 2.1.332와 Codex CLI 0.175.0의 등록 목록을 확인했다. 아래 목록에는 외부 서비스의 로그인 여부와 모델 실행 결과를 포함하지 않았다.</p>
+<dl>
+<div><dt>공용 스킬 21개</dt><dd>두 CLI에서 모두 발견했다. Claude에서는 <code>/tdd</code>, Codex에서는 <code>$tdd</code>처럼 호출한다.</dd></div>
+<div><dt>스킬 만들기</dt><dd>Claude에서는 Anthropic 플러그인의 <code>/skill-creator:skill-creator</code>를 쓴다. Codex에는 <code>$skill-creator</code>가 내장돼 있다.</dd></div>
+<div><dt>커맨드 14개 · 에이전트 12개 · 훅 2개</dt><dd>현재 하네스는 Claude에 등록한다. Codex에는 이 항목에 대응하는 등록이 없다. 공용 스킬인 <code>git-guardrails-claude-code</code>도 Claude 설정에 훅을 설치한다.</dd></div>
+<div><dt>마켓플레이스 팩 5개</dt><dd>Codex가 읽은 스킬은 <code>engineering-skills</code> 11개, <code>git-tools</code> 2개, <code>workflow</code> 1개다. <code>planning</code>과 <code>testing</code>에서 읽은 스킬은 0개다. <a href="plugins.kr.md">팩별 비교와 설치 방법</a></dd></div>
+</dl>
+<h3>실행 검증 범위</h3>
+<p>공식 스킬 검증기 두 개가 같은 예제 스킬을 통과시키고 잘못된 예제를 거부했다. 두 검증기 모두 저장소 스킬 19개를 통과시켰다. 나머지 2개는 Claude의 수동 호출 필드 때문에 검증에 실패한다. 두 CLI의 실행 목록에는 모두 나타난다.</p>
+<p>에이전트 오프라인 검사 60개와 플러그인 사본 검사를 통과했다. 임시 Git 저장소에서 세션 시작 훅과 일반 Git 허용·차단을 확인했다. shfmt 3.15.0에서는 닫히지 않은 heredoc의 처리가 기대와 달라 셸 회귀 검사가 실패한다.</p>
+<p>Python 에이전트 5개는 별도 Anthropic API 인증이 필요하다. Jira 조회에는 연결한 MCP가 필요하다. <code>./install.sh init</code>이 만드는 프로젝트 지침은 <code>CLAUDE.md</code>다. Codex용 프로젝트 지침은 <code>AGENTS.md</code>에서 읽는다.</p>
+</section><section id="commands"><h2>어떤 커맨드를 쓸까?</h2>
+<p>커맨드 이름을 누르면 실제 실행 지침을 볼 수 있다. 커밋과 푸시는 사용자가 직접 한다.</p>
+<h3>계획과 구현</h3>
+<dl>
+  <div><dt><a href="../commands/create-plan.md"><code>/create-plan</code></a></dt><dd>구현 단계와 성공 기준을 계획서에 쓴다.</dd></div>
+  <div><dt><a href="../commands/iterate-plan.md"><code>/iterate-plan</code></a></dt><dd>피드백에 맞춰 기존 계획서를 수정한다.</dd></div>
+  <div><dt><a href="../commands/implement-plan.md"><code>/implement-plan</code></a></dt><dd>계획서의 단계를 차례로 구현하고 검증한다.</dd></div>
+  <div><dt><a href="../commands/validate-plan.md"><code>/validate-plan</code></a></dt><dd>성공 기준을 실제 구현과 대조해 결과를 정리한다.</dd></div>
+</dl>
+<h3>조사와 디버깅</h3>
+<dl>
+  <div><dt><a href="../commands/research.md"><code>/research</code></a></dt><dd>관련 코드와 과거 문서를 조사해 근거를 남긴다.</dd></div>
+  <div><dt><a href="../commands/debug-project.md"><code>/debug-project</code></a></dt><dd>앱 로그·Git 변경·프로세스 상태를 함께 살펴 오류 원인을 찾는다.</dd></div>
+  <div><dt><a href="../commands/ask-codex.md"><code>/ask-codex</code></a></dt><dd>Claude와 Codex의 독립 답변을 비교해 합의점과 이견을 정리한다.</dd></div>
+</dl>
+<h3>변경 검토와 전달</h3>
+<dl>
+  <div><dt><a href="../commands/affected-endpoints.md"><code>/affected-endpoints</code></a></dt><dd>변경한 코드에서 영향을 받는 API와 확인할 항목을 찾는다.</dd></div>
+  <div><dt><a href="../commands/commit-suggest.md"><code>/commit-suggest</code></a></dt><dd>변경 내용에 맞는 커밋 메시지를 추천한다.</dd></div>
+  <div><dt><a href="../commands/commit-mailplug.md"><code>/commit-mailplug</code></a></dt><dd>팀 티켓 규칙에 맞는 한국어 커밋 메시지를 추천한다.</dd></div>
+  <div><dt><a href="../commands/pr-description.md"><code>/pr-description</code></a></dt><dd>변경 내용과 검증 항목으로 PR 본문을 작성한다.</dd></div>
+  <div><dt><a href="../commands/workfinish.md"><code>/workfinish</code></a></dt><dd>커밋 메시지와 PR 본문을 한 번에 준비한다.</dd></div>
+</dl>
+<h3>인수인계와 일일 작업</h3>
+<dl>
+  <div><dt><a href="../commands/export-context.md"><code>/export-context</code></a></dt><dd>다른 머신에서 이어갈 수 있도록 인수인계 문서를 남긴다.</dd></div>
+  <div><dt><a href="../commands/jira-daily.md"><code>/jira-daily</code></a></dt><dd>할당된 Jira 이슈를 분석해 계획 초안을 만든다. Jira MCP가 필요하다.</dd></div>
+</dl>
+</section><section id="skills"><h2>요청에 맞춰 쓰는 스킬</h2>
+<p>“테스트부터 짜자”처럼 작업을 말하면 해당 스킬을 고른다. 프로젝트 스킬 환경 설정과 상위 구조 설명은 먼저 제안하고 확인을 받는다.</p>
+<h3>기획과 이슈 관리</h3>
+<dl>
+  <div><dt><a href="../skills/productivity/grill-me/SKILL.md"><code>grill-me</code></a></dt><dd>질문으로 계획의 빈틈 찾기</dd></div>
+  <div><dt><a href="../skills/engineering/grill-with-docs/SKILL.md"><code>grill-with-docs</code></a></dt><dd>프로젝트 문서와 대조해 설계 검토</dd></div>
+  <div><dt><a href="../skills/engineering/to-prd/SKILL.md"><code>to-prd</code></a></dt><dd>논의 내용을 PRD로 작성</dd></div>
+  <div><dt><a href="../skills/engineering/to-issues/SKILL.md"><code>to-issues</code></a></dt><dd>요구사항을 구현 이슈로 나누기</dd></div>
+  <div><dt><a href="../skills/engineering/triage/SKILL.md"><code>triage</code></a></dt><dd>들어온 이슈 분류</dd></div>
+</dl>
+<h3>구현과 검증</h3>
+<dl>
+  <div><dt><a href="../skills/engineering/tdd/SKILL.md"><code>tdd</code></a></dt><dd>실패하는 테스트부터 구현</dd></div>
+  <div><dt><a href="../skills/engineering/diagnose/SKILL.md"><code>diagnose</code></a></dt><dd>증상을 재현하고 원인 범위 좁히기</dd></div>
+  <div><dt><a href="../skills/engineering/prototype/SKILL.md"><code>prototype</code></a></dt><dd>동작하는 시제품 제작</dd></div>
+  <div><dt><a href="../skills/engineering/improve-codebase-architecture/SKILL.md"><code>improve-codebase-architecture</code></a></dt><dd>구조 개선 후보 찾기</dd></div>
+  <div><dt><a href="../skills/engineering/zoom-out/SKILL.md"><code>zoom-out</code></a></dt><dd>상위 구조에서 코드 설명</dd></div>
+</dl>
+<h3>설정과 도구</h3>
+<dl>
+  <div><dt><a href="../skills/engineering/setup-matt-pocock-skills/SKILL.md"><code>setup-matt-pocock-skills</code></a></dt><dd>프로젝트의 스킬 사용 환경 설정</dd></div>
+  <div><dt><a href="../skills/misc/setup-pre-commit/SKILL.md"><code>setup-pre-commit</code></a></dt><dd>커밋 전 검사 설정</dd></div>
+  <div><dt><a href="../skills/misc/git-guardrails-claude-code/SKILL.md"><code>git-guardrails-claude-code</code></a></dt><dd>Claude Code에 Git 명령 차단 훅 설치</dd></div>
+  <div><dt><a href="../skills/misc/migrate-to-shoehorn/SKILL.md"><code>migrate-to-shoehorn</code></a></dt><dd>테스트의 타입 단언 교체</dd></div>
+  <div><dt><a href="../skills/misc/scaffold-exercises/SKILL.md"><code>scaffold-exercises</code></a></dt><dd>실습 과제 골격 만들기</dd></div>
+</dl>
+<h3>글쓰기와 작업 방식</h3>
+<dl>
+  <div><dt><a href="../skills/in-progress/writing-fragments/SKILL.md"><code>writing-fragments</code></a></dt><dd>글감 모으기</dd></div>
+  <div><dt><a href="../skills/in-progress/writing-shape/SKILL.md"><code>writing-shape</code></a></dt><dd>메모를 글의 구조로 정리</dd></div>
+  <div><dt><a href="../skills/in-progress/writing-beats/SKILL.md"><code>writing-beats</code></a></dt><dd>이야기 흐름 구성</dd></div>
+  <div><dt><a href="../skills/personal/edit-article/SKILL.md"><code>edit-article</code></a></dt><dd>글의 순서와 문장 다듬기</dd></div>
+  <div><dt><a href="../skills/productivity/harness-review/SKILL.md"><code>harness-review</code></a></dt><dd>초안을 대화에서 제공한 자료와 대조</dd></div>
+  <div><dt><a href="../skills/productivity/caveman/SKILL.md"><code>caveman</code></a></dt><dd>간결한 답변 모드</dd></div>
+</dl>
+</section><section id="agents"><h2>커맨드가 호출하는 에이전트</h2>
+<p>Claude가 필요한 조사를 나눠 맡긴다. 저장소에는 별도로 실행하는 Python API 에이전트도 5개 있다. <a href="agents.kr.md">에이전트 실행 안내</a></p>
+<h3>코드와 데이터</h3>
+<dl>
+  <div><dt><a href="../agents/claude-code/codebase-locator.md"><code>codebase-locator</code></a></dt><dd>관련 파일 찾기</dd></div>
+  <div><dt><a href="../agents/claude-code/codebase-analyzer.md"><code>codebase-analyzer</code></a></dt><dd>구현 흐름 추적</dd></div>
+  <div><dt><a href="../agents/claude-code/codebase-pattern-finder.md"><code>codebase-pattern-finder</code></a></dt><dd>비슷한 구현 사례 찾기</dd></div>
+  <div><dt><a href="../agents/claude-code/architecture-review.md"><code>architecture-review</code></a></dt><dd>설계 위험 검토</dd></div>
+  <div><dt><a href="../agents/claude-code/endpoint-analysis.md"><code>endpoint-analysis</code></a></dt><dd>API 동작과 계약 분석</dd></div>
+  <div><dt><a href="../agents/claude-code/consistency-check.md"><code>consistency-check</code></a></dt><dd>두 데이터 스냅샷 대조</dd></div>
+</dl>
+<h3>문서와 PR</h3>
+<dl>
+  <div><dt><a href="../agents/claude-code/docs-locator.md"><code>docs-locator</code></a></dt><dd>과거 계획·인수인계 찾기</dd></div>
+  <div><dt><a href="../agents/claude-code/docs-analyzer.md"><code>docs-analyzer</code></a></dt><dd>과거 결정과 제약 추출</dd></div>
+  <div><dt><a href="../agents/claude-code/document-summarizer.md"><code>document-summarizer</code></a></dt><dd>문서 요약과 후속 작업 정리</dd></div>
+  <div><dt><a href="../agents/claude-code/web-search-researcher.md"><code>web-search-researcher</code></a></dt><dd>온라인 문서 조사</dd></div>
+  <div><dt><a href="../agents/claude-code/pr-review-assistant.md"><code>pr-review-assistant</code></a></dt><dd>PR 변경 위험 검토</dd></div>
+  <div><dt><a href="../agents/claude-code/pr-description-generator.md"><code>pr-description-generator</code></a></dt><dd>PR 본문 초안 작성</dd></div>
+</dl>
+</section><section id="hooks"><h2>자동 훅</h2><dl>
+<div><dt><a href="../hooks/session-start-ticket-context.sh">세션 시작</a></dt><dd>브랜치의 티켓 번호를 읽고 관련 문서 경로를 세션에 표시한다.</dd></div>
+<div><dt><a href="../hooks/block-dangerous-git.sh">Bash 실행 전</a></dt><dd>커밋·푸시와 일부 파괴적 명령을 검사하고 차단한다.</dd></div></dl></section>
+<section id="install"><h2>설치 방식</h2>
+<p><code>./install.sh</code>는 Claude Code에 커맨드·스킬·에이전트·훅을 연결한다. Codex를 감지하면 공통 지침과 스킬을 연결한다. <a href="../tools/README.md">도구별 설치 항목</a></p>
+<p>Claude Code에서는 필요한 플러그인만 선택할 수 있다. <code>/jira-daily</code>는 개인 설치에서 제공한다. <a href="plugins.kr.md">플러그인 설치 안내</a></p>
+<dl>
+<div><dt><a href="../plugins/planning/.claude-plugin/plugin.json"><code>planning</code></a></dt><dd>계획 수립·수정·구현·검증<small>커맨드 4개 · 에이전트 8개</small></dd></div>
+<div><dt><a href="../plugins/workflow/.claude-plugin/plugin.json"><code>workflow</code></a></dt><dd>조사·디버깅·인수인계·작업 마무리<small>커맨드 5개 · 스킬 1개 · 에이전트 5개</small></dd></div>
+<div><dt><a href="../plugins/testing/.claude-plugin/plugin.json"><code>testing</code></a></dt><dd>변경 영향 추적<small>커맨드 1개</small></dd></div>
+<div><dt><a href="../plugins/git-tools/.claude-plugin/plugin.json"><code>git-tools</code></a></dt><dd>커밋·PR 작성과 Git 훅 설정<small>커맨드 3개 · 스킬 2개</small></dd></div>
+<div><dt><a href="../plugins/engineering-skills/.claude-plugin/plugin.json"><code>engineering-skills</code></a></dt><dd>기획·테스트·설계 스킬<small>스킬 11개</small></dd></div>
+</dl></section></main></body></html>

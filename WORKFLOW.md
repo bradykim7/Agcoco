@@ -1,5 +1,7 @@
 # Claude Code 작업 워크플로우
 
+개인 설치에서 이 문서의 슬래시 커맨드와 에이전트는 Claude Code에 등록된다. 공용 스킬 21개는 Codex에서도 호출할 수 있다. [플러그인과 개인 설치의 CLI별 지원 범위](docs/plugins.kr.md)
+
 ## 전체 커맨드 목록
 
 ### 메타 커맨드 (플로우 한번에 실행)
@@ -22,7 +24,7 @@
 | 커맨드 | 용도 | 입력 예시 |
 |--------|------|-----------|
 | `/research` | 코드베이스 구조적 탐색 & 리서치 문서 | `/research 인증 플로우 분석` |
-| `/debug` | 구조적 디버깅 (병렬 조사) | `/debug 500 에러 발생` |
+| `/debug-project` | 앱 로그·Git 변경·프로세스 상태를 병렬로 조사 | `/debug-project 결제 API 500 오류` |
 | `/ask-codex` | Claude ↔ Codex 블라인드 교차 검증 (독립 답변 → 교차 반론 → 이견 병기) | `/ask-codex 이 락 전략 안전한가?` |
 
 **`/ask-codex` 구조**: R0에서 Claude 서브에이전트와 Codex가 **서로의 답을 모르는 채로** 각자 답하고(앵커링 방지), R1에서 상대 답변만 받아 교차 반론합니다. 이 세션의 Claude는 참가자가 아니라 심판이라 초안을 쓰지 않으며, 합의되지 않은 지점은 한쪽으로 정리하지 않고 양쪽 입장을 병기합니다.
@@ -48,18 +50,6 @@
 | `/commit-mailplug` | 팀 컨벤션 커밋 메시지 추천 | `/commit-mailplug` |
 | `/pr-description` | PR 설명 자동 생성 | `/pr-description` |
 | `/commit-suggest` | 일반 커밋 메시지 추천 | `/commit-suggest` |
-
-### Claude Code 사용 통계 커맨드
-
-| 커맨드 | 용도 | 입력 예시 |
-|--------|------|-----------|
-| `/claude-usage-collect` | 본인 사용 데이터 수집 → 공유 zip 생성 | `/claude-usage-collect` |
-| `/claude-usage-analyze` | 본인 사용 분석 → 개인 리포트 | `/claude-usage-analyze 14d` |
-| `/claude-usage-report` | 팀원 JSON 수합 → 8섹션 팀 리포트 | `/claude-usage-report ./team-data 212482160` |
-
-**플로우**: 팀원들이 `collect` 실행 → zip 수합 → 팀장이 `report`로 통합 분석. 개인은 `analyze`로 스스로 점검.
-
-> `claude-usage` 플러그인 팩은 `collect` + `analyze`만 포함합니다. `/claude-usage-report`는 팀원 실명·내부 Confluence 정보가 포함되어 팩에서 제외 — 개인 설치(심링크) 전용.
 
 ### Jira 자동화 커맨드
 
@@ -97,7 +87,7 @@ git checkout -b feature/WM-XXXXX
 /iterate-plan 피드백          ← 2. 계획 수정 (필요시 반복)
 /implement-plan               ← 3. Phase별 구현 + 자동 검증
 /validate-plan                ← 4. 구현 결과 전체 검증
-/debug 에러 설명              ←    문제 발생 시 병렬 조사
+/debug-project 오류 설명      ←    앱 로그와 변경 사항 조사
 /workfinish                   ← 5. 커밋 메시지 추천 + PR 설명 생성
 /export-context               ← 6. 다른 머신·에이전트로 넘길 때 인수인계
 ```
@@ -144,8 +134,8 @@ Claude (Opus):
 
 | 에이전트 | 용도 | 자동 호출 시점 |
 |----------|------|---------------|
-| `codebase-analyzer` | 코드 구현 상세 분석 (데이터 흐름, 로직) | `/create-plan`, `/research`, `/implement-plan`, `/iterate-plan`, `/validate-plan`, `/debug` |
-| `codebase-locator` | 파일/컴포넌트 위치 탐색 (Super Grep) | `/create-plan`, `/research`, `/implement-plan`, `/iterate-plan`, `/validate-plan`, `/debug`, `/jira-daily` |
+| `codebase-analyzer` | 코드 구현 상세 분석 (데이터 흐름, 로직) | `/create-plan`, `/research`, `/implement-plan`, `/iterate-plan`, `/validate-plan`, `/debug-project` |
+| `codebase-locator` | 파일/컴포넌트 위치 탐색 (Super Grep) | `/create-plan`, `/research`, `/implement-plan`, `/iterate-plan`, `/validate-plan`, `/debug-project`, `/jira-daily` |
 | `codebase-pattern-finder` | 유사 구현/패턴 찾기 + 코드 예시 | `/create-plan`, `/research`, `/implement-plan`, `/iterate-plan` |
 | `docs-locator` | 과거 문서 탐색 (.plans/.research/.handoffs/) | `/create-plan`, `/research`, `/implement-plan`, `/iterate-plan` |
 | `docs-analyzer` | 과거 문서 인사이트 추출 (의사결정, 제약) | `/research`, `/implement-plan`, `/iterate-plan` |
@@ -196,7 +186,7 @@ Claude (Opus):
 전체 워크플로우 정의       전문 단일 작업              자동 발화 트리거
 ```
 
-### 스킬 목록 (22개)
+### 스킬 목록 (21개)
 
 | 카테고리 | 스킬 | 자동 호출 트리거 |
 |----------|------|------------------|
@@ -213,7 +203,6 @@ Claude (Opus):
 | **productivity** | `grill-me` | "이 계획 까봐줘", "interview me" |
 | | `harness-review` | "방금 쓴 분석을 하네스 리뷰해 줘" |
 | | `caveman` | 간결 출력 모드 |
-| | `write-a-skill` | "새 스킬 만들어줘" |
 | **misc** | `git-guardrails-claude-code` | "위험한 git 명령 차단", "git 안전 훅 추가" |
 | | `setup-pre-commit` | "pre-commit hook 설정", "Husky + lint-staged" |
 | | `migrate-to-shoehorn` | "테스트의 `as`를 shoehorn으로 바꿔줘" |
@@ -229,7 +218,6 @@ Claude (Opus):
 
 | 기존 커맨드 | 새 스킬 | 차이 |
 |-------------|---------|------|
-| `/debug` | `diagnose` | `/debug`는 병렬 조사 워크플로우. `diagnose`는 reproduce → minimize → instrument 엄격 루프 (HITL 포함) |
 | `/create-plan` (한방) | `grill-with-docs` + `to-prd` + `to-issues` (체인) | `/create-plan`은 한번에. Matt 방식은 점진적 |
 
 ### 새 프로젝트에서 시작하기

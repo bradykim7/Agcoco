@@ -27,7 +27,6 @@ DIVERGENT=()
 # 의도적으로 어느 플러그인에도 넣지 않는 커맨드.
 UNPUBLISHED=(
     "jira-daily.md|Mailplug 전용 — jira-auth-proxy MCP, WM- 티켓, mailFramework 경로에 결합"
-    "claude-usage-report.md|팀원 실명·내부 Confluence 페이지 ID 포함 — 공개 배포 불가"
 )
 
 is_listed() {

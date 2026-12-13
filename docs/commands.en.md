@@ -16,11 +16,11 @@ Slash commands for Claude Code. Each `.md` file under [`commands/`](../commands/
 | [`/implement-plan`](../commands/implement-plan.md) | Implement plan phase-by-phase with auto-verification gates |
 | [`/validate-plan`](../commands/validate-plan.md) | Verify implementation against the plan's success criteria |
 
-### Research, debug, understanding
+### Research and debugging
 | Command | Purpose |
 |---------|---------|
 | [`/research`](../commands/research.md) | Parallel codebase exploration → research doc |
-| [`/debug`](../commands/debug.md) | Broad parallel investigation (logs + git + files) when cause is unknown |
+| [`/debug-project`](../commands/debug-project.md) | Investigate an application failure across logs, Git changes, and running services |
 | [`/ask-codex`](../commands/ask-codex.md) | Blind cross-check — Claude and Codex answer independently, then rebut each other; this session's Claude judges rather than participates |
 
 ### Test
@@ -41,20 +41,13 @@ Slash commands for Claude Code. Each `.md` file under [`commands/`](../commands/
 |---------|---------|
 | [`/export-context`](../commands/export-context.md) | Export session context as Markdown so another machine or agent can pick it up |
 
-### Claude usage
-| Command | Purpose |
-|---------|---------|
-| [`/claude-usage-collect`](../commands/claude-usage-collect.md) | Extract your own ccusage data into a shareable bundle |
-| [`/claude-usage-analyze`](../commands/claude-usage-analyze.md) | Personal ROI / model-routing / session-hygiene report |
-| [`/claude-usage-report`](../commands/claude-usage-report.md) | Team-wide report from collected bundles (8 sections; optional Confluence publish) |
-
 ### Jira
 | Command | Purpose |
 |---------|---------|
 | [`/jira-daily`](../commands/jira-daily.md) | Analyze today's assigned Jira issues — macOS notification + plan doc |
 
 
-`/workfinish` recommends a message and drafts the PR description; commit and push are always manual. `/pr-description`, `/affected-endpoints`, and `/workfinish` support both `main` and `master`, preferring the valid `origin/HEAD` target. The `claude-usage` plugin ships collect/analyze only; the team report remains a personal-install command.
+`/workfinish` recommends a message and drafts the PR description; commit and push are always manual. `/pr-description`, `/affected-endpoints`, and `/workfinish` support both `main` and `master`, preferring the valid `origin/HEAD` target.
 
 ## Conventions
 

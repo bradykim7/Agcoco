@@ -18,20 +18,47 @@ The top-level [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.
 | Plugin | Contents | Purpose |
 |--------|----------|---------|
 | [`planning`](../plugins/planning/) | commands + agents | Plan lifecycle — `create-plan`, `implement-plan`, `iterate-plan`, `validate-plan` + 8 bundled subagents |
-| [`workflow`](../plugins/workflow/) | commands + agents + skill | Core meta commands — `workfinish`, `debug`, `research`, `ask-codex`, `export-context`, 5 bundled subagents, and the `harness-review` skill |
+| [`workflow`](../plugins/workflow/) | commands + agents + skill | Core meta commands — `workfinish`, `debug-project`, `research`, `ask-codex`, `export-context`, 5 bundled subagents, and the `harness-review` skill |
 | [`testing`](../plugins/testing/) | commands | Affected-endpoint tracing — `affected-endpoints` |
-| [`git-tools`](../plugins/git-tools/) | commands + skills | Commit & PR — `commit-mailplug`, `commit-suggest`, `pr-description` + `git-guardrails`, `setup-pre-commit` |
+| [`git-tools`](../plugins/git-tools/) | commands + skills | Commit & PR — `commit-mailplug`, `commit-suggest`, `pr-description` + `git-guardrails-claude-code`, `setup-pre-commit` |
 | [`engineering-skills`](../plugins/engineering-skills/) | skills | Engineering workflow skills (11) — `setup-matt-pocock-skills`, `diagnose`, `tdd`, `triage`, `to-prd`, `to-issues`, `zoom-out`, `improve-codebase-architecture`, `prototype`, `grill-with-docs`, `grill-me` |
-| [`claude-usage`](../plugins/claude-usage/) | commands | Claude Code usage analytics — `claude-usage-collect`, `claude-usage-analyze` |
 
-## Plugin vs. personal-install
+## What each CLI loads
 
-| Install method | Where it lands | Best for |
-|----------------|---------------|----------|
-| `./install.sh` (symlinks) | `~/.claude/commands/`, `~/.claude/skills/`, `~/.claude/hooks/` | Personal use — get every command/skill/hook in one shot |
-| `/plugin install <name>@agcoco` | Plugin-managed directories | Bundled sets — share specific themes with teammates without forcing the rest |
+Checked on 2026-12-11 with Claude Code 2.1.332 and Codex CLI 0.175.0. The table records what each CLI discovered. The checks did not exercise live Jira requests, PR creation, or model output quality.
 
-Both can coexist; the marketplace lets others adopt subsets without cloning the whole repo.
+| Marketplace pack | Registered in Claude Code | Skills read by Codex |
+|---|---|---|
+| `planning` | 4 commands, 8 agents | 0 |
+| `workflow` | 5 commands, 5 agents, 1 skill | `harness-review` |
+| `testing` | 1 command | 0 |
+| `git-tools` | 3 commands, 2 skills | `git-guardrails-claude-code`, `setup-pre-commit` |
+| `engineering-skills` | 11 skills | All 11 skills |
+
+Use the `/plugin install` command above in Claude Code. For example, `/planning:create-plan` creates a plan. To install a skill pack from the same marketplace in Codex, run these commands in your shell.
+
+```bash
+codex plugin marketplace add bradykim7/Agcoco
+codex plugin add engineering-skills@agcoco
+```
+
+Start a new Codex session and open `/skills` to select a skill. Codex lists `planning` and `testing` in the catalog with no callable skills. [Codex plugin documentation](https://learn.chatgpt.com/docs/plugins)
+
+## Personal installation
+
+| Installed by `./install.sh` | Claude Code | Codex CLI |
+|---|---|---|
+| Shared instructions and repository skills | Instructions and 21 skills | Instructions and 21 skills |
+| 14 personal commands | All registered. `jira-daily` requires Jira MCP | No command registrations |
+| 12 custom agents | All registered | No role registrations |
+| Session and Git hooks | Both registered in Claude settings | No hook registrations |
+| Skill creation | Anthropic plugin, invoked as `/skill-creator:skill-creator` | Built-in `$skill-creator` |
+
+Each CLI supplies its own `skill-creator`. To install it separately in Claude Code, run `claude plugin install skill-creator@claude-plugins-official --scope user`. [Claude Code skill evaluation](https://code.claude.com/docs/en/skills#run-evals-with-skill-creator) · [Codex skills](https://learn.chatgpt.com/docs/build-skills)
+
+Invoking `git-guardrails-claude-code` in either CLI installs hooks for Claude. Invoke `zoom-out` and `setup-matt-pocock-skills` explicitly. If personal skills disappear in Claude, rerun `./install.sh` from the checkout used to install the harness and start a new session. [Full inventory in Korean](harness-features.kr.html)
+
+Both official skill validators accepted a valid example and rejected a malformed one. Running their Python scripts separately requires PyYAML. Both validators accepted 19 of the 21 repository skills. The two manual skills load in both CLIs, but both validators reject the Claude-specific `disable-model-invocation` field.
 
 ## Plugin layout
 

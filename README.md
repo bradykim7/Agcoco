@@ -73,16 +73,15 @@ One supervisor plans and merges; the sub-agents it spawns run on cheaper models 
 
 ## What's Included
 
-### Commands (17)
+### Commands (14)
 
 | Category | Commands |
 |----------|----------|
 | **Plan Lifecycle** | `/create-plan`, `/implement-plan`, `/iterate-plan`, `/validate-plan` |
-| **Research & Debug** | `/research`, `/debug`, `/ask-codex` |
+| **Research & Debug** | `/research`, `/debug-project`, `/ask-codex` |
 | **Session** | `/export-context` |
 | **Test** | `/affected-endpoints` |
 | **Commit & PR** | `/workfinish`, `/commit-mailplug`, `/commit-suggest`, `/pr-description` |
-| **Claude Usage** | `/claude-usage-collect`, `/claude-usage-analyze`, `/claude-usage-report` |
 | **Jira Automation** | `/jira-daily` (+ optional `scripts/jira-daily-setup.sh` for launchd cron) |
 
 ### Agents (12)
@@ -104,7 +103,7 @@ Commands trigger these automatically — you don't call them directly.
 | `document-summarizer` | Document summarization |
 | `pr-description-generator` | PR description generation |
 
-### Skills (22)
+### Skills (21)
 
 Agcoco includes its own `harness-review` prompt and skills ported from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). Skills activate when your request matches their `description`.
 
@@ -123,7 +122,6 @@ Agcoco includes its own `harness-review` prompt and skills ported from [mattpoco
 | **productivity** | `grill-me` | "grill me on this plan", "interview me" |
 | | `harness-review` | "Run a harness review on this draft using the material above." |
 | | `caveman` | (terse output mode) |
-| | `write-a-skill` | "create a new skill" |
 | **misc** | `git-guardrails-claude-code` | "block dangerous git commands", "add git safety hooks" |
 | | `setup-pre-commit` | "set up pre-commit hooks", "add Husky + lint-staged" |
 | | `migrate-to-shoehorn` | "replace `as` with shoehorn in tests" |
@@ -133,9 +131,9 @@ Agcoco includes its own `harness-review` prompt and skills ported from [mattpoco
 | | `writing-shape` | "shape these notes into an article" |
 | | `writing-beats` | "assemble this as a narrative" |
 
-### Plugins (6)
+### Plugins (5)
 
-The `claude-usage` pack includes collect/analyze. The team report and Jira command remain personal-install commands.
+The Jira command is available through the personal install.
 
 Commands and skills also ship as installable plugin packs in `plugins/`. Cherry-pick a pack — you don't have to adopt the whole config.
 
@@ -168,6 +166,7 @@ Tool-agnostic — `install.sh` runs a generic loop over `tools/*.sh`, auto-detec
 | `tools/codex.sh` | Codex CLI | `command -v codex` | `~/.codex/AGENTS.md` → `AGENTS.md`, `skills`, `~/.agents/skills` (same SKILL.md format) |
 | `tools/codegraph.sh` | CodeGraph MCP | `command -v codegraph` | none — bootstrapped through the adapter's `TOOL_SETUP` hook |
 | `tools/ponytail.sh` | Ponytail plugin | `command -v claude` | none — installed from the plugin marketplace by `TOOL_SETUP` |
+| `tools/skill-creator.sh` | Skill Creator | `command -v claude` | Installs the official Anthropic plugin. Codex includes its own system skill. |
 
 **Add any other tool** — Gemini, Cursor agent, Aider, Continue, etc:
 
@@ -222,11 +221,11 @@ Every workflow produces a concrete file or message — not just a chat reply. Co
 ## Docs
 
 ### Component reference
-- [Slash Commands](docs/commands.en.md) ([KR](docs/commands.kr.md)) — 17 commands grouped by category
+- [Slash Commands](docs/commands.en.md) ([KR](docs/commands.kr.md)) — 14 commands grouped by category
 - [Sub-agents](docs/agents.en.md) ([KR](docs/agents.kr.md)) — 12 specialized agents Claude spawns
 - [Hooks](docs/hooks.en.md) ([KR](docs/hooks.kr.md)) — 2 lifecycle hook scripts
 - [Scripts](docs/scripts.en.md) ([KR](docs/scripts.kr.md)) — Standalone shell and Python helpers
-- [Plugins](docs/plugins.en.md) ([KR](docs/plugins.kr.md)) — 6 plugin marketplace bundles
+- [Plugins](docs/plugins.en.md) ([KR](docs/plugins.kr.md)) — 5 plugin marketplace bundles
 
 ### Guides
 - [Onboarding Guide](docs/onboarding.md) — Intro for first-time users

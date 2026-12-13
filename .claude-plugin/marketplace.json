@@ -13,7 +13,7 @@
     {
       "name": "workflow",
       "source": "./plugins/workflow",
-      "description": "핵심 작업 커맨드 — workfinish, debug, research, ask-codex, export-context"
+      "description": "핵심 작업 커맨드 — workfinish, debug-project, research, ask-codex, export-context"
     },
     {
       "name": "planning",
@@ -29,11 +29,6 @@
       "name": "git-tools",
       "source": "./plugins/git-tools",
       "description": "커밋 & PR 도구 — commit-mailplug, commit-suggest, pr-description + git 안전 가드"
-    },
-    {
-      "name": "claude-usage",
-      "source": "./plugins/claude-usage",
-      "description": "Claude Code 사용량 분석 — collect, analyze"
     }
   ]
 }

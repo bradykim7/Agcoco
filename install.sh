@@ -204,13 +204,13 @@ echo ""
 # ─────────────────────────────────────────────
 # Step 1.5: skills/ 평탄화 심링크 재생성
 # ─────────────────────────────────────────────
-# Claude Code / Codex 는 <skills-dir>/<name>/SKILL.md 딱 한 단계만 탐색한다.
+# Claude Code가 <skills-dir>/<name>/SKILL.md 경로에서 각 스킬을 발견하도록 연결한다.
 # 리포는 skills/<category>/<name>/ 로 분류해두므로 그대로 두면 카테고리 디렉토리가
 # 스킬 이름 자리를 차지해 아무것도 발견되지 않는다. 최상위에 이름별 심링크를
 # 만들어 분류와 탐색을 동시에 만족시킨다.
 #   - 심링크는 gitignore 된 빌드 산출물 — 커밋되지 않으며 install.sh 실행 시마다 재생성
 #   - Step 2 에서 skills/ 디렉토리 전체를 심링크하므로 Claude/Codex 양쪽에 함께 적용됨
-#   - `.system/` 은 Claude 가 관리하는 내부 스킬이라 건드리지 않음 (글롭이 dotfile 미매치)
+#   - Codex의 `.system/` 디렉토리는 글롭에 포함되지 않는다.
 SKILLS_DIR="$DOTFILES_DIR/skills"
 if [ -d "$SKILLS_DIR" ]; then
     echo "[*] skills/ 평탄화 심링크 재생성"
@@ -372,7 +372,7 @@ echo "  /validate-plan      - 구현 결과 검증"
 echo ""
 echo "  === 리서치 & 디버깅 ==="
 echo "  /research           - 코드베이스 구조적 탐색"
-echo "  /debug              - 구조적 디버깅 (병렬 조사)"
+echo "  /debug-project      - 앱 로그, Git 변경, 프로세스 상태 조사"
 echo "  /ask-codex          - Claude ↔ Codex 블라인드 교차 검증"
 echo ""
 echo "  === 세션 관리 ==="
@@ -385,11 +385,6 @@ echo "  === 커밋 & PR ==="
 echo "  /commit-mailplug    - 팀 컨벤션 커밋 메시지 추천"
 echo "  /commit-suggest     - 일반 커밋 메시지 추천"
 echo "  /pr-description     - PR 설명 자동 생성"
-echo ""
-echo "  === Claude Code 사용 통계 ==="
-echo "  /claude-usage-collect  - 본인 사용 데이터 수집 → 공유 zip 생성 (팀원 배포용)"
-echo "  /claude-usage-analyze  - 본인 사용 분석 → 개인 리포트 생성"
-echo "  /claude-usage-report   - 팀원 JSON 수합 → 8섹션 팀 리포트 (+Confluence 옵션)"
 echo ""
 echo "  === Jira ==="
 echo "  /jira-daily         - 오늘 할당된 이슈 분석"

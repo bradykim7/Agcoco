@@ -47,6 +47,8 @@ Run `bash scripts/check-plugin-sync.sh` to tell them apart — deliberate diverg
 | **Agent** | Claude auto-spawns inside a command | Specialized single task (codebase search, doc analysis) |
 | **Skill** | Auto-fires from user phrasing | When user's words match the skill's `description` field |
 
+The command and agent names below are registered in Claude Code. Both CLIs load the shared skills. Check the installed CLI before promising a slash command, named agent, or hook.
+
 **Default precedence**: if user invokes a command, run it. Otherwise check if a skill should auto-fire. Use agents only for delegation inside commands.
 
 ## Intent routing — natural phrasing → action
@@ -72,7 +74,7 @@ Type legend: **(cmd)** slash command · **(skill)** auto-firing skill · **(agen
 
 ### Research, debug, understanding
 - `/research` (cmd, A) — "research X", "코드베이스 조사", "어떻게 동작하는지 정리"
-- `/debug` (cmd, A) — "broad investigation", "원인 모르겠어 다 봐줘", "병렬 조사"
+- `/debug-project` (cmd, A) — "investigate this app failure", "앱 오류 원인 병렬 조사", "로그와 Git 변경을 같이 봐줘"
 - `/ask-codex` (cmd, S) — "코덱스한테도 물어봐", "교차 검증해줘", "다른 모델 의견은?", "ask codex", "second opinion" *(Claude 서브에이전트 ↔ Codex 블라인드 교차 검증. 외부 CLI 호출 + 질문 내용이 Codex로 전송됨 → 확인 후 실행)*
 - `diagnose` (skill, A) — "this is broken/throwing", "에러 난다", "diagnose this", "perf regression"
 - `zoom-out` (skill, S — manual-only) — "zoom out", "큰 그림", "bigger picture" *(can't auto-fire — must suggest)*
@@ -100,13 +102,11 @@ Type legend: **(cmd)** slash command · **(skill)** auto-firing skill · **(agen
 ### Session
 - `/export-context` (cmd, A) — "handoff this session", "export context", "다른 머신으로 넘길래", "인수인계 문서 만들어"
 
-### Claude usage
-- `/claude-usage-collect` (cmd, A) — "collect my usage", "내 사용량 추출"
-- `/claude-usage-analyze` (cmd, A) — "analyze my usage", "내 사용 분석", "ROI 리포트"
-- `/claude-usage-report` (cmd, A) — "team usage report", "팀 사용 리포트"
-
 ### Jira
 - `/jira-daily` (cmd, A) — "오늘 할당된 이슈", "today's jira", "내 티켓 봐줘", "jira 일일 분석"
+
+### Skill creation
+- Use the host's official `skill-creator` to create or revise a skill. Invoke `/skill-creator:skill-creator` in Claude Code or `$skill-creator` in Codex.
 
 ### Setup
 - `setup-matt-pocock-skills` (skill, S — manual-only) — "set up engineering skills", "이 프로젝트 셋업" *(can't auto-fire — must suggest)*
@@ -122,7 +122,6 @@ Type legend: **(cmd)** slash command · **(skill)** auto-firing skill · **(agen
 ### Productivity & misc
 - `harness-review` (skill, A) — "하네스 리뷰", "Harness²로 검토", "harness review". Review the current draft against the supplied material in one chat.
 - `caveman` (skill, A) — "be brief", "caveman mode", "토큰 아껴"
-- `write-a-skill` (skill, A) — "create a new skill", "새 스킬 만들어줘"
 - `scaffold-exercises` (skill, A) — "scaffold exercises"
 - `migrate-to-shoehorn` (skill, A) — "migrate `as` to shoehorn"
 
@@ -136,7 +135,7 @@ Type legend: **(cmd)** slash command · **(skill)** auto-firing skill · **(agen
 
 ## Overlap rules (use this, not that)
 
-- **`/debug` vs `diagnose`** — `/debug` for broad parallel investigation when the bug is unknown. `diagnose` (skill) for hard-to-reproduce bugs needing reproduce → minimize → instrument loop. If user names the symptom but not the cause, lean `/debug`. If they say "diagnose this", lean `diagnose`.
+- **Project debugging** — Use `/debug-project` to investigate application logs, Git changes, and running services together. Use `diagnose` for a reproducible bug or performance regression. Claude Code’s built-in `/debug` reads its own session log.
 - **`/commit-suggest` vs `/commit-mailplug`** — `/commit-mailplug` if repo follows team ticket convention (TKT-XXX) or commits are mostly Korean. Otherwise `/commit-suggest`. When unclear, ask once.
 - **`/export-context` vs native resume** — same tool on the same machine → `claude --resume` / `codex resume`; `/export-context` only when moving to another machine or agent. There is no resume command: when the user says "이어서 작업" with a `.handoffs/` path, read that doc, check its claims against the current code, then continue.
 - **`/create-plan` vs `grill-with-docs` + `to-prd` + `to-issues`** — `/create-plan` is one-shot and faster. The skill chain is incremental and produces persistent artifacts (PRDs + issues). Ad-hoc planning → command; formal scoping → skill chain.
@@ -179,6 +178,27 @@ For **any prose deliverable** (문서, README, PR 설명, 커밋 본문, 리포�
   - grep·수집·기계적 요약 단계 → `model: 'haiku'` 또는 `'sonnet'`, `effort: 'low'`
   - 판단·검증·합성 단계 → 모델은 상속(생략), 필요하면 `effort: 'high'`
 - **모델 핀 우선순위** — `--model` / `/model` > 프로젝트 `.claude/settings.json` > `~/.claude/settings.json`. 레포별로 다르게 쓰려면 전역이 아니라 프로젝트 파일에 건다.
+
+## Output format: HTML for humans, MD for tools
+
+When a command/skill/agent produces a reference document, default the output to **HTML** if the file is meant only for human reading. Use **MD** when a tool or platform consumes the file.
+
+**MD required** (do NOT switch to HTML):
+- Harness-loaded: `CLAUDE.md`, `AGENTS.md`, `MEMORY.md`
+- Claude Code definitions: `SKILL.md`, `commands/*.md`, `agents/*.md`
+- Memory files in `~/.claude/projects/.../memory/` (frontmatter required)
+- Re-read by other commands: `.handoffs/*.md` (written by `/export-context`, read back on resume), `.plans/*.md` (used by `/implement-plan`/`/validate-plan`), `.research/*.md`
+- GitHub-rendered: PR descriptions, issue bodies, gists
+- Git plain text: commit messages
+- Obsidian notes in `$OBSIDIAN_VAULT` (markdown vault)
+- Chat responses (harness renders markdown)
+
+**HTML by default** (human reads, nothing else consumes):
+- `/jira-daily` daily reports
+- `/validate-plan` validation reports
+- Ad-hoc analysis / summary docs the user opens to read
+
+When unsure who consumes the file, ask once.
 
 ## Behavioral guidelines
 

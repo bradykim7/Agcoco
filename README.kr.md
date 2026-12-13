@@ -73,16 +73,15 @@ cd ~/agcoco
 
 ## 포함 내용
 
-### Commands (17개)
+### Commands (14개)
 
 | 카테고리 | 커맨드 |
 |----------|--------|
 | **계획 라이프사이클** | `/create-plan`, `/implement-plan`, `/iterate-plan`, `/validate-plan` |
-| **리서치 & 디버그** | `/research`, `/debug`, `/ask-codex` |
+| **리서치 & 디버그** | `/research`, `/debug-project`, `/ask-codex` |
 | **세션** | `/export-context` |
 | **테스트** | `/affected-endpoints` |
 | **커밋 & PR** | `/workfinish`, `/commit-mailplug`, `/commit-suggest`, `/pr-description` |
-| **Claude 사용량** | `/claude-usage-collect`, `/claude-usage-analyze`, `/claude-usage-report` |
 | **Jira 자동화** | `/jira-daily` (+ 선택적 `scripts/jira-daily-setup.sh` launchd cron) |
 
 ### Agents (12개)
@@ -104,7 +103,7 @@ cd ~/agcoco
 | `document-summarizer` | 문서 요약 |
 | `pr-description-generator` | PR 설명 생성 |
 
-### Skills (22개)
+### Skills (21개)
 
 Agcoco에서 작성한 `harness-review`와 [mattpocock/skills](https://github.com/mattpocock/skills) (MIT)에서 가져온 스킬을 제공한다. 요청이 스킬의 `description`과 일치하면 실행한다.
 
@@ -123,7 +122,6 @@ Agcoco에서 작성한 `harness-review`와 [mattpocock/skills](https://github.co
 | **productivity** | `grill-me` | "grill me on this plan", "interview me" |
 | | `harness-review` | "앞에서 읽은 자료로 방금 쓴 초안을 하네스 리뷰해 줘" |
 | | `caveman` | (간결 출력 모드) |
-| | `write-a-skill` | "create a new skill" |
 | **misc** | `git-guardrails-claude-code` | "block dangerous git commands", "add git safety hooks" |
 | | `setup-pre-commit` | "set up pre-commit hooks", "add Husky + lint-staged" |
 | | `migrate-to-shoehorn` | "replace `as` with shoehorn in tests" |
@@ -133,9 +131,9 @@ Agcoco에서 작성한 `harness-review`와 [mattpocock/skills](https://github.co
 | | `writing-shape` | "shape these notes into an article" |
 | | `writing-beats` | "assemble this as a narrative" |
 
-### Plugins (6개)
+### Plugins (5개)
 
-`claude-usage` 팩에는 collect/analyze만 포함합니다. 팀 보고서와 Jira 커맨드는 개인 설치용입니다.
+Jira 커맨드는 개인 설치용입니다.
 
 커맨드와 스킬은 `plugins/` 내 설치 가능한 플러그인 팩으로도 제공. 원하는 팩만 선택 가능 — 전체 config 채택 불필요.
 
@@ -168,6 +166,7 @@ Git 차단기는 Bash, jq, Python 3, [shfmt 3](https://github.com/mvdan/sh#shfmt
 | `tools/codex.sh` | Codex CLI | `command -v codex` | `~/.codex/AGENTS.md` → `AGENTS.md`, `skills`, `~/.agents/skills` (동일 SKILL.md 포맷) |
 | `tools/codegraph.sh` | CodeGraph MCP | `command -v codegraph` | 없음 — 어댑터의 `TOOL_SETUP` 훅으로 부트스트랩 |
 | `tools/ponytail.sh` | Ponytail 플러그인 | `command -v claude` | 없음 — `TOOL_SETUP` 이 플러그인 마켓플레이스로 설치 |
+| `tools/skill-creator.sh` | Skill Creator | `command -v claude` | Claude에 Anthropic 공식 플러그인 설치. Codex는 기본 제공 |
 
 **다른 도구 추가** — Gemini, Cursor agent, Aider, Continue 등:
 
@@ -222,11 +221,11 @@ API 호출이나 launchd 등록은 하지 않습니다. 검사 범위는 [Script
 ## 문서
 
 ### 컴포넌트 레퍼런스
-- [슬래시 커맨드](docs/commands.kr.md) ([EN](docs/commands.en.md)) — 카테고리별 17개 커맨드
+- [슬래시 커맨드](docs/commands.kr.md) ([EN](docs/commands.en.md)) — 카테고리별 14개 커맨드
 - [서브 에이전트](docs/agents.kr.md) ([EN](docs/agents.en.md)) — Claude 가 spawn 하는 12개 전문 에이전트
 - [Hooks](docs/hooks.kr.md) ([EN](docs/hooks.en.md)) — 2개 라이프사이클 hook 스크립트
 - [Scripts](docs/scripts.kr.md) ([EN](docs/scripts.en.md)) — 독립 실행 셸·Python 헬퍼
-- [Plugins](docs/plugins.kr.md) ([EN](docs/plugins.en.md)) — 6개 플러그인 마켓플레이스 번들
+- [Plugins](docs/plugins.kr.md) ([EN](docs/plugins.en.md)) — 5개 플러그인 마켓플레이스 번들
 
 ### 가이드
 - [Onboarding Guide](docs/onboarding.md) — 처음 사용자를 위한 소개
